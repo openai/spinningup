@@ -1,4 +1,5 @@
 import time
+import re
 import joblib
 import os
 import os.path as osp
@@ -21,7 +22,8 @@ def load_policy_and_env(fpath, itr='last', deterministic=False):
     """
 
     # determine if tf save or pytorch save
-    if any(['tf1_save' in x for x in os.listdir(fpath)]):
+    tf_saves = [x for x in os.listdir(fpath) if re.fullmatch(r'tf1_save[0-9]*', x)]
+    if tf_saves:
         backend = 'tf1'
     else:
         backend = 'pytorch'
@@ -31,14 +33,15 @@ def load_policy_and_env(fpath, itr='last', deterministic=False):
         # check filenames for epoch (AKA iteration) numbers, find maximum value
 
         if backend == 'tf1':
-            saves = [int(x[8:]) for x in os.listdir(fpath) if 'tf1_save' in x and len(x)>8]
+            saves = [int(x[8:]) for x in tf_saves if len(x)>8]
 
         elif backend == 'pytorch':
             pytsave_path = osp.join(fpath, 'pyt_save')
             # Each file in this folder has naming convention 'modelXX.pt', where
             # 'XX' is either an integer or empty string. Empty string case
             # corresponds to len(x)==8, hence that case is excluded.
-            saves = [int(x.split('.')[0][5:]) for x in os.listdir(pytsave_path) if len(x)>8 and 'model' in x]
+            saves = [int(x[5:-3]) for x in os.listdir(pytsave_path)
+                     if re.fullmatch(r'model[0-9]+\.pt', x)]
 
         itr = '%d'%max(saves) if len(saves) > 0 else ''
 
