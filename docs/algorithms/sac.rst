@@ -96,7 +96,7 @@ First, what's similar?
 
 1) Like in TD3, both Q-functions are learned with MSBE minimization, by regressing to a single shared target.
 
-2) Like in TD3, the shared target is computed using target Q-networks, and the target Q-networks are obtained by polyak averaging the Q-network parameters over the course of training.
+2) Like in TD3, the shared target is computed using target Q-networks, and each target Q-network tracks an exponential moving average of the corresponding Q-network parameters.
 
 3) Like in TD3, the shared target makes use of the **clipped double-Q** trick.
 
