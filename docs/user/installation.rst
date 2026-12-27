@@ -3,6 +3,12 @@ Installation
 ============
 
 
+.. note::
+
+    Spinning Up is in **maintenance mode**. Expect bug fixes and minor updates.
+    Check the Python and package versions below before creating your environment.
+    See the `project README <https://github.com/openai/spinningup#readme>`_ for the current status.
+
 .. contents:: Table of Contents
 
 Spinning Up requires Python3, OpenAI Gym, and OpenMPI. 
