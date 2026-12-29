@@ -154,7 +154,12 @@ A lot of work in this example is getting done by the ``Categorical`` object on L
         return -(logp * weights).mean()
 
 
-In this block, we build a "loss" function for the policy gradient algorithm. When the right data is plugged in, the gradient of this loss is equal to the policy gradient. The right data means a set of (state, action, weight) tuples collected while acting according to the current policy, where the weight for a state-action pair is the return from the episode to which it belongs. (Although as we will show in later subsections, there are other values you can plug in for the weight which also work correctly.)
+In this block, we build a "loss" function for the policy gradient algorithm. Minimizing this loss with data from the current policy gives a step in the policy gradient direction. The right data means a set of (state, action, weight) tuples collected while acting according to the current policy, where the weight for a state-action pair is the return from the episode to which it belongs. (Although as we will show in later subsections, there are other values you can plug in for the weight which also work correctly.)
+
+
+Why does the code take a mean over timesteps when the formula averages over trajectories? Each episode contributes one term per action, with its return repeated for each of those actions. Both calculations therefore have the same sum, even for episodes of different lengths.
+
+For example, two episodes of lengths 3 and 5 give eight terms. The code divides their sum by 8 and the formula divides it by 2. In general, for a batch of :math:`N` episodes containing :math:`M` timesteps, the loss gradient is :math:`-(N/M)\hat{g}`. The minus sign turns ascent into descent, and the scale factor can vary between batches.
 
 
 .. admonition:: You Should Know
