@@ -82,6 +82,20 @@ Pseudocode
     \end{algorithm}
 
 
+In ``finish_path``, the last reward-to-go target depends on how the path ended.
+At a terminal state, ``last_val`` is zero. If the epoch cuts off a continuing
+episode, ``last_val`` estimates the return from the next state. For two rewards
+:math:`r_0` and :math:`r_1`, appending this estimate before the discounted sum gives
+
+.. math::
+
+    \hat R_1 = r_1 + \gamma\,\text{last_val}, \qquad
+    \hat R_0 = r_0 + \gamma \hat R_1.
+
+The final ``[:-1]`` drops the extra target for the next state. Slicing before
+the sum would discard the estimate from both targets.
+
+
 Documentation
 =============
 
